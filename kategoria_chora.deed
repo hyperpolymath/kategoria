@@ -1,0 +1,41 @@
+;; SPDX-License-Identifier: MPL-2.0
+;; SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+;
+; The repo deed of kategoria (one-deed-per-repo doctrine, standards#837).
+; A2ML is deprecated estate-wide and replaced by .deed. This deed carries
+; identity and ecosystem facts only. The remaining .a2ml surfaces in this
+; repository (138 files mention a2ml at census 2026-12-15, search-index
+; count) are NOT silently translated here: they stay until their consumers
+; move, and must be removed family-by-family with reference updates, not
+; by extension rename alone. Root-hygiene must satisfy this .deed, never
+; an .a2ml manifest.
+(repo-deed
+  :schema-version "1.0.0"
+  :canonical-name "kategoria"
+  :beholding-chora #u8"chora:estate/github.com/hyperpolymath"
+  :repo-uuid #u8"gv-clade-index:github.com/hyperpolymath/kategoria"
+
+  (identity :primary-forge github
+            :owner "hyperpolymath"
+            :prefixed-name "kategoria")
+
+  (forges :github "hyperpolymath/kategoria")
+
+  (lineage :type standalone
+           :parent ""
+           :previous-names ())
+
+  (status :phase active
+          :present #t
+          :aliases ()
+          :merged-into ""
+          :superseded-by ""
+          :successors ()
+          :ended "")
+
+  (ecosystem :project "kategoria"
+             :ecosystem "hyperpolymath"
+             :position-type "component"
+             :purpose "The Type Safety Challenge: five routes toward covering the 10-level enforcement coordinate, read topologically as one chart on the flatter type-family map (Echo, Epistemic, Fatigue proposed, Occupancy, Secret, Residual-Evidence regions). README.adoc is canonical; EXPLAINME.adoc is the single receipts file."
+             :coordination ""
+             (related :name "nextgen-typing" :relationship sibling :notes "TYPE-CONNECTIONS.adoc holds the type-family map; kategoria holds the enforcement coordinate. Neither ranks the other.")))
