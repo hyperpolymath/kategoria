@@ -1,13 +1,33 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 = Kategoria: The Type Safety Challenge — Show Me The Receipts
-:toc:
+:toc: macro
+:toc-title: Contents
+:toclevels: 2
 :icons: font
+:doctype: article
+
+toc::[]
 
 Named after Aristotle's _Κατηγορίαι_ (Categories, ~350 BCE). Five independent
 routes attempt to build a language covering all 10 known levels of type safety.
 No single production language covers all 10 today. This file maps what exists
-on disk to the claims in the README.
+on disk to the claims in link:README.adoc[README.adoc] (the canonical front
+page). It is the single EXPLAINME file: the former `EXPLAINME-new.adoc`
+claim map has been merged into it and removed.
+
+== Topological mode (post-#88)
+
+The 10 levels are an enforcement-coverage coordinate, not a ranking of
+type families. Echo, Epistemic, Fatigue (proposed), Occupancy, Secret and
+Residual-Evidence types are regions on a flatter type-family map
+(link:https://github.com/hyperpolymath/nextgen-typing/blob/main/docs/TYPE-CONNECTIONS.adoc[TYPE-CONNECTIONS.adoc]);
+overlaps are intersections and connections are transport obligations
+(theorem, checked bridge, or open obligation). A family may meet the
+ladder at several levels without being "higher" than another family.
+The five routes are paths across that map; "Level 11" candidates are
+unmapped regions. Any claim below that says "level" means only the
+enforcement coordinate.
 
 == Claim: Five routes, one shared test suite, directly comparable progress
 
@@ -29,14 +49,12 @@ Idris2-based routes). Route α (`alpha-extend/`) is the furthest along: it
 provides concrete Idris2 implementations for all ten levels, including the
 canonical `Level06_DependentTypes.idr` which demonstrates length-indexed
 `Vect` where `head Nil` is a compile-time type error, not a runtime exception.
-The progress matrix in the README (50 cells: 5 routes × 10 levels) is
-initialised to `.` (not started); updates flow in as implementations pass the
-shared challenge specification.
+The progress matrix in the README (50 cells: 5 routes × 10 levels) records
+Route α at L1–L7 passing, L8–L9 passing via encoding (`✓~`), L10 `✗`
+(the documented QTT/cubical wall), and Routes β–ε as `.` (not started).
 
-**Caveat:** All five routes are at early implementation stage. The progress
-matrix is intentionally honest — every cell showing `.` is accurate. Route α
-has skeletal files for all ten levels, but passing all 10 challenge programs
-is still in progress. Routes β through ε have directory structure and design
+**Caveat:** L8/L9 are encodings, not native type formers (see merged
+claim below). Routes β through ε have directory structure and design
 documents but substantially less implemented code.
 
 - Shared challenges: `shared/test-suite/CHALLENGES.adoc`
@@ -200,10 +218,10 @@ section tracking candidates (graded types, effect types, modal types, etc.).
 | `ROADMAP.adoc`
 | Development roadmap with route milestone definitions.
 
-| `PROOF-NEEDS.md`
+| `PROOF-NEEDS.adoc`
 | Tracker for theorems and properties that need formal proof.
 
-| `TEST-NEEDS.md`
+| `TEST-NEEDS.adoc`
 | Tracker for tests that need to be written.
 
 | `.machine_readable/6a2/`
@@ -227,12 +245,70 @@ just test-all
 just progress
 ----
 
+
+== Merged claim map (formerly EXPLAINME-new.adoc)
+
+=== Route α passes levels 1–9 (L8/L9 via encoding)
+
+`routes/alpha-extend/` contains Idris 2 code covering levels 1–7 natively.
+L8 (refinement) passes via elaborator-generated dependent pairs. L9
+(session) passes via Brady's published indexed-monad encoding. CI
+(`scripts/check-idris2-proofs.sh`) type-checks the modules under Idris 2
+and rejects axiom smuggling. Caveat: an encoding satisfies the test suite
+but may not preserve usability, error messages, or compositionality of a
+native implementation; `✓~` marks this. L10 documents the obstruction
+(QTT vs cubical foundations).
+
+=== Route δ has a measurement bridge (Typell)
+
+`routes/delta-aggregate/TYPELL-BRIDGE.adoc` maps Typell's capabilities
+level-by-level. Caveat: Typell is Phase 0; the bridge maps planned
+capabilities, not running code. No end-to-end type checking through the
+Typell aggregate exists yet.
+
+=== TF0 is a calibration calculus
+
+TypeFix Zero strips the design to the smallest typed, Turing-complete core
+that remains mathematically honest: universe stratification, function
+types, naturals, lambda abstraction/application, one explicit fixed-point
+primitive. Caveat: TF0 is proposed, not yet mechanised in this repo; it is
+a conceptual baseline, not an implementation target.
+
+=== Known gaps
+
+* The 10-level framing is provisional (2026); observational equality may
+  restructure level 10 rather than extend the list.
+* Route α L8/L9 are encodings (above).
+* Routes β, γ, δ, ε are not started beyond design/scaffolding.
+* Route ε is highest-risk: a consistent theory subsuming all 10 levels
+  may not exist; fragmentation may be fundamental.
+* The Aristotle correspondence is not a theorem.
+
+=== Evidence index
+
+[cols="2,3",options="header"]
+|===
+|Path |Proves
+
+|`routes/alpha-extend/`
+|Route α Idris 2 code (L1–L9 native + encoding)
+
+|`routes/alpha-extend/Level10_CubicalTypes.idr`
+|Documents the L10 wall for Route α
+
+|`scripts/check-idris2-proofs.sh`
+|CI check rejecting axiom smuggling
+
+|`shared/test-suite/`
+|10 challenge programs (one per enforcement level)
+
+|`routes/delta-aggregate/TYPELL-BRIDGE.adoc`
+|Level-by-level Typell mapping (design doc, not running code)
+|===
+
 == Honest Status
 
-All five routes are at scaffolding-to-early-implementation stage. Route α has
-the most concrete code: Idris2 implementations for all ten levels that
-demonstrate the type-theory claims. Routes β–ε have architecture designs and
-empty implementation files. The value of the project at this stage is the
-level taxonomy, the five-route comparative design, and the shared test
-specification — these are complete. The progress matrix will fill in over
-the coming sessions.
+Route α has the most concrete code (L1–L7 native, L8–L9 encodings,
+L10 wall). Routes β–ε are design/scaffolding. The value at this stage is
+the enforcement coordinate, the topological type-family map, the
+five-route comparative design, and the shared test specification.
