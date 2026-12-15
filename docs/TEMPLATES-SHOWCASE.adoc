@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: MPL-2.0
+= Templates showcase — what "New" gives you here
+:toc: macro
+
+toc::[]
+
+Kategoria is the estate showcase: press *New* anywhere and you get a
+friendly, detailed form instead of a blank box. This page says what each
+chooser should show, so drift is visible. Screenshot descriptions are the
+expected rendering, to compare against the live page.
+
+== Issues — inherited, beautiful
+
+https://github.com/hyperpolymath/kategoria/issues/new/choose
+
+Kategoria has *no local* `.github/ISSUE_TEMPLATE/` on purpose: the rich
+11-form list (🐛 Bug report, ✨ Feature request, 📖 Documentation,
+❓ Question, 🕳️ Soundness hole, 🛡️ Dependency/advisory,
+🪞 Affirmation/claim drift, 🔧 Build/CI/tooling, ⚡ Performance,
+🧹 Refactor/tech debt, 📋 Task/other) is inherited from the account-level
+`hyperpolymath/.github` default. Local templates would shadow it entirely —
+GitHub does not merge them. Blank issues are disabled; contact links point
+to Discussions and security reporting.
+
+_Expected screenshot:_ eleven emoji-titled forms with one-line descriptions,
+no blank-issue option.
+
+== Discussions — local forms per category
+
+https://github.com/hyperpolymath/kategoria/discussions/new/choose
+
+Forms live in `.github/DISCUSSION_TEMPLATE/`, one per category slug:
+announcements (maintainer releases/deprecations), general, ideas, q-a,
+show-and-tell. Each asks only what that conversation needs.
+
+_Expected screenshot:_ category list; choosing Q&A opens a form with
+Question / Context / Version fields, not an empty editor.
+
+== Wiki — BerryWiki page templates
+
+link:../wiki/templates/README.adoc[wiki/templates/] holds copy-to-start
+page templates (concept, family-region, route, decision, stumble). Every
+page addresses users, platform maintainers, developers and theorists, and
+names its evidence. GitHub Wiki has no template inheritance; BerryWiki
+templates in-repo are the standard.
+
+_Expected screenshot:_ a new page copied from `family-region.adoc` shows a
+table of contents, four audience sections and an Evidence section.
+
+== Projects — specified, copied in the UI
+
+link:project-template.adoc[docs/project-template.adoc] specifies the estate
+board: Status/Gate/Priority/Owner/Plane/Concern fields, Table/Board/Roadmap
+views and the auto-add/status workflows. GitHub project templates are
+organisation-level UI objects, so the spec is copied there; this file keeps
+every estate board identical.
+
+_Expected screenshot:_ board with Todo / In Progress / Done columns, cards
+showing Priority, Gate and Owner.
+
+== Rolling this out
+
+Upgrade the organisation `.github` defaults first, then remove generic
+local templates so inheritance applies; keep genuinely bespoke sets
+(standards, palimpsest-license, proven-tests) aligned in naming and config.
+Verify each repository by opening its New chooser — file presence alone
+does not prove rendering, and labels named in forms must exist in that
+repository or GitHub silently drops them.

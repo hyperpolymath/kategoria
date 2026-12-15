@@ -336,6 +336,23 @@ hit five different walls teaches more than any textbook.
 
 There is no winner. The point is to map the territory.
 
+== Start here: press "New"
+
+Kategoria is the estate templates showcase — every *New* button opens a
+friendly, detailed form, not a blank box. Full tour:
+link:docs/TEMPLATES-SHOWCASE.adoc[docs/TEMPLATES-SHOWCASE.adoc].
+
+* *New issue* — https://github.com/hyperpolymath/kategoria/issues/new/choose
+  (11 emoji forms inherited from the account default; no local templates,
+  on purpose — local ones would shadow the rich list)
+* *New discussion* —
+  https://github.com/hyperpolymath/kategoria/discussions/new/choose
+  (per-category forms in `.github/DISCUSSION_TEMPLATE/`)
+* *New wiki page* — copy a BerryWiki template from
+  link:wiki/templates/README.adoc[wiki/templates/]
+* *New project* — copy the estate board specified in
+  link:docs/project-template.adoc[docs/project-template.adoc]
+
 == Documentation
 
 * link:EXPLAINME.adoc[EXPLAINME] — claim-by-claim receipts and known
