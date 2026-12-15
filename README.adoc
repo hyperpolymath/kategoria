@@ -112,6 +112,75 @@ observation, not a theorem. It may be coincidence, deep structure, or an
 artifact of how we count. We track it because it suggests the list may
 not be complete.
 
+=== Boundary note: a ladder is one coordinate, not the map
+
+The 10 levels above measure one thing only: coverage of enforcement
+power, from basic types to cubical types. They are *orthogonal* to the
+estate's type-family map,
+https://github.com/hyperpolymath/nextgen-typing/blob/main/docs/TYPE-CONNECTIONS.adoc[TYPE-CONNECTIONS.adoc],
+whose families are complementary research questions, *not successive
+ranks in a universal hierarchy of type-system strength*. Neither
+document ranks the other: a family can be expressible at several
+levels, and a level can serve several families.
+
+Read topologically, the flatter picture is a map of overlapping
+neighbourhoods rather than a staircase. Each family is a region
+defined by the question it asks; overlaps are intersections where two
+questions must be answered together; a connection between regions is
+a proposed transport of structure (a theorem, a checked bridge, or an
+explicitly open obligation), never an implication that one region is
+"higher" than another. The ladder then becomes one coordinate chart
+on that map — useful for asking "how much can the checker enforce?",
+useless for asking "which question matters?".
+
+[cols="1,2,2",options="header"]
+|===
+|Region (family) |Question it asks |Where it meets the ladder
+
+|https://github.com/hyperpolymath/echo-types[Echo types]
+|Which possible origins lie over an output after a transformation —
+what structured information was lost, and what residue is retained?
+|Dependent types (6) state the fibre; graded/linear structure (7)
+indexes the loss. Neither makes Echo "level 6.5".
+
+|https://github.com/hyperpolymath/epistemic-types[Epistemic types]
+|From which standpoint is a claim available, and with what warrant?
+|Modal/refinement structure (8) can encode standpoints; factivity
+and soundness are extra structure, not a higher rung.
+
+|Fatigue types (proposed region; no family repository yet)
+|How does a resource, agent or checker degrade with repeated use —
+what does the *n*-th use cost that the first did not?
+|Graded types generalise linear (7); fatigue would index by use
+history, which the ladder does not order at all.
+
+|https://github.com/hyperpolymath/occupancy-types[Occupancy types]
+|What is the high-water mark of a resource, and what is reclaimed
+at a cut?
+|Linear/affine accounting (7) plus a resource algebra; occupancy
+can fall while cost rises, so it is not monotone in the ladder.
+
+|https://github.com/hyperpolymath/secret-types[Secret types]
+|Which value flows does a confidentiality label permit, and what may
+a lower-cleared observer learn?
+|A label lattice is orthogonal to enforcement strength: a level-3
+system can enforce a label a level-9 system ignores.
+
+|https://github.com/hyperpolymath/residual-evidence-types[Residual-evidence types]
+|Which worlds satisfy both an observation and its evidence
+constraints — what is present, and what is identified?
+|Dependent types (6) state candidate worlds; presence/identification
+are questions over all admissible worlds, not a rung.
+|===
+
+The same flattening applies inside this repository: the five routes
+below are five paths across the map, not five attempts to climb past
+each other, and "Level 11 and beyond" candidates are better read as
+unmapped regions than as a taller staircase. Naming receipt:
+`kategoria` (this project) is separate from the old `katagoria`
+repository name, which now resolves to `ideas-to-alphas`; see the
+naming note in TYPE-CONNECTIONS.adoc.
+
 == The five routes
 
 We do not know which approach will work. We try five, share results, and
@@ -223,7 +292,7 @@ fixed-point primitive.
 
 TF0 is a diagnostic tool for testing claims about universe hierarchies,
 the total/partial boundary, and the minimum machinery for
-Turing-completeness. It is not a Katoria implementation target.
+Turing-completeness. It is not a Kategoria implementation target.
 
 == Level 11 and beyond
 
