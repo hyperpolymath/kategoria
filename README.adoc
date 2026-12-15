@@ -9,10 +9,11 @@
 
 toc::[]
 
-Five approaches to building a language with every known level of type
-safety, read topologically: the levels are one coordinate chart on a
-flatter type-family map, not a staircase of worth. Named after
-Aristotle’s Κατηγορίαι.
+Five approaches to building a language with every known family of type
+safety, read topologically: families are regions on a flatter
+type-family map, not a staircase of worth. The old numbers survive
+only as legacy aliases (L1–L10) for cross-references and file names.
+Named after Aristotle’s Κατηγορίαι.
 
 This `README.adoc` is the canonical front page (there is no
 `README.md`); link:EXPLAINME.adoc[EXPLAINME.adoc] is the single
@@ -20,9 +21,9 @@ claim-by-claim receipts file.
 
 == Overview
 
-As of 2026, type theory has identified 10 distinct levels of type
-safety. No single production language covers all 10. Most cover 3–4. The
-best (Idris 2) covers 7.
+As of 2026, type theory has identified ten distinct enforcement
+families. No single production language covers all ten. Most cover
+three or four; Idris 2 covers seven of the legacy coordinates.
 
 Kategoria is an exploration, not a product. We try five routes toward
 full coverage, share what we learn, and document everything—including
@@ -30,84 +31,100 @@ the failures. The stumble journal is the most important artefact.
 
 Why this exists: type theory is the invisible engineering behind every
 compiler error that prevents a bug. Most working programmers have never
-heard the term. Most PL courses stop at level 3. This project maps the
-territory across the enforcement coordinate (levels 1–10) and the
-type-family regions that coordinate does not order.
+heard the term. Most PL courses stop at parametric polymorphism. This
+project maps the territory across the enforcement families and the
+type-family regions no single coordinate orders.
 
-== The enforcement coordinate: 10 known levels (as of 2026)
+== Enforcement families, grouped by characteristic
 
-[cols="1,2,2,2",options="header"]
+Presentation is deliberately de-numbered: a number invites
+status-chasing ("reached ten") and artificial inclusion. Families are
+grouped by the characteristic question they ask and listed
+alphabetically within each group. The legacy alias is retained only so
+older documents, challenge programs and `LevelNN_*.idr` file names stay
+resolvable; it is not a rank, score or prize.
+
+[cols="1,1,2,2,1",options="header"]
 |===
-| Level | What it catches |
-Example | First appeared
+|Group |Family |What it catches |Example / first appeared |Legacy alias
 
-|1. Basic Types
-|Mixing incompatible primitives
-|`+1 + "hello"+` rejected
-|FORTRAN (1957)
-
-|2. Algebraic Data Types
+|Abstraction and structure
+|Algebraic data types
 |Missing cases, impossible states
-|`+Option<T>+` forces handling `+None+`
-|ML (1973)
+|`+Option<T>+` forces handling `+None+`; ML (1973)
+|L2
 
-|3. Parametric Polymorphism
-|Accidental type assumptions in generic code
-|`+id<T>(x: T) → T+` cannot inspect `+T+`
-|System F (1972)
+|Abstraction and structure
+|Basic types
+|Mixing incompatible primitives
+|`+1 + "hello"+` rejected; FORTRAN (1957)
+|L1
 
-|4. Higher-Kinded Types
-|Incompatible abstractions
-|`+List+` and `+Option+` are both `+Functor+`
-|Haskell (1990)
-
-|5. GADTs
+|Abstraction and structure
+|GADTs
 |Ill-typed expressions in DSLs
-|`+Expr<Int>+` vs `+Expr<Bool>+` tracked by the type system
-|GHC (~2005)
+|`+Expr<Int>+` vs `+Expr<Bool>+`; GHC (~2005)
+|L5
 
-|6. Dependent Types
+|Abstraction and structure
+|Higher-kinded types
+|Incompatible abstractions
+|`+List+` and `+Option+` are both `+Functor+`; Haskell (1990)
+|L4
+
+|Abstraction and structure
+|Parametric polymorphism
+|Accidental type assumptions in generic code
+|`+id<T>(x: T) → T+` cannot inspect `+T+`; System F (1972)
+|L3
+
+|Proof and equivalence
+|Dependent types
 |Logical errors provable at compile time
-|`+Vec 3 Int+`; `+head+` on empty is a type error
-|LF (1986), Coq, Agda, Idris
+|`+Vec 3 Int+`; `+head+` on empty is a type error; LF (1986), Coq, Agda, Idris
+|L6
 
-|7. Linear / Affine Types
-|Resource leaks, double-free, use-after-close
-|File handle closed exactly once
-|Linear Logic (1987), Rust, Idris 2
-
-|8. Refinement Types
-|Violated preconditions
-|`+{x : Int \| x > 0}+`; division by zero is a type error
-|LF/SMT (2000s), F*, Liquid Haskell
-
-|9. Session Types
-|Protocol violations in communication
-|Send Int, receive Bool, close; out-of-order is a type error
-|Honda (1993)
-
-|10. Homotopy / Cubical Types
+|Proof and equivalence
+|Homotopy / cubical types
 |Unsound type equivalences
-|`+Bool ≃ Bool+` has exactly two valid equivalences
-|HoTT (2013), cubicaltt, Agda –cubical
+|`+Bool ≃ Bool+` has exactly two valid equivalences; HoTT (2013), cubicaltt, Agda –cubical
+|L10
+
+|Proof and equivalence
+|Refinement types
+|Violated preconditions
+|`+{x : Int \| x > 0}+`; division by zero is a type error; LF/SMT (2000s), F*, Liquid Haskell
+|L8
+
+|Resource and protocol
+|Linear / affine types
+|Resource leaks, double-free, use-after-close
+|File handle closed exactly once; Linear Logic (1987), Rust, Idris 2
+|L7
+
+|Resource and protocol
+|Session types
+|Protocol violations in communication
+|Send Int, receive Bool, close; out-of-order is a type error; Honda (1993)
+|L9
 
 |===
 
-The correspondence to Aristotle’s 10 categories is a motivating
+The correspondence to Aristotle’s ten categories is a motivating
 observation, not a theorem. It may be coincidence, deep structure, or an
 artifact of how we count. We track it because it suggests the list may
 not be complete.
 
 === Topological mode: a ladder is one coordinate, not the map
 
-The 10 levels above measure one thing only: coverage of enforcement
-power, from basic types to cubical types. They are *orthogonal* to the
+The families above measure one thing only: coverage of enforcement
+power. They are *orthogonal* to the
 estate's type-family map,
 https://github.com/hyperpolymath/nextgen-typing/blob/main/docs/TYPE-CONNECTIONS.adoc[TYPE-CONNECTIONS.adoc],
 whose families are complementary research questions, *not successive
 ranks in a universal hierarchy of type-system strength*. Neither
-document ranks the other: a family can be expressible at several
-levels, and a level can serve several families.
+document ranks the other: a family can be expressible through several
+enforcement families, and one enforcement family can serve several regions.
 
 Read topologically, the flatter picture is a map of overlapping
 neighbourhoods rather than a staircase. Each family is a region
@@ -115,47 +132,47 @@ defined by the question it asks; overlaps are intersections where two
 questions must be answered together; a connection between regions is
 a proposed transport of structure (a theorem, a checked bridge, or an
 explicitly open obligation), never an implication that one region is
-"higher" than another. The ladder then becomes one coordinate chart
+"higher" than another. The legacy numbering then becomes one coordinate chart
 on that map — useful for asking "how much can the checker enforce?",
 useless for asking "which question matters?".
 
 [cols="1,2,2",options="header"]
 |===
-|Region (family) |Question it asks |Where it meets the ladder
+|Region (family) |Question it asks |Where it meets the enforcement families
 
 |https://github.com/hyperpolymath/echo-types[Echo types]
 |Which possible origins lie over an output after a transformation —
 what structured information was lost, and what residue is retained?
-|Dependent types (6) state the fibre; graded/linear structure (7)
+|Dependent types state the fibre; graded/linear structure
 indexes the loss. Neither makes Echo "level 6.5".
 
 |https://github.com/hyperpolymath/epistemic-types[Epistemic types]
 |From which standpoint is a claim available, and with what warrant?
-|Modal/refinement structure (8) can encode standpoints; factivity
+|Modal/refinement structure can encode standpoints; factivity
 and soundness are extra structure, not a higher rung.
 
 |Fatigue types (proposed region; no family repository yet)
 |How does a resource, agent or checker degrade with repeated use —
 what does the *n*-th use cost that the first did not?
-|Graded types generalise linear (7); fatigue would index by use
+|Graded types generalise linear types; fatigue would index by use
 history, which the ladder does not order at all.
 
 |https://github.com/hyperpolymath/occupancy-types[Occupancy types]
 |What is the high-water mark of a resource, and what is reclaimed
 at a cut?
-|Linear/affine accounting (7) plus a resource algebra; occupancy
+|Linear/affine accounting plus a resource algebra; occupancy
 can fall while cost rises, so it is not monotone in the ladder.
 
 |https://github.com/hyperpolymath/secret-types[Secret types]
 |Which value flows does a confidentiality label permit, and what may
 a lower-cleared observer learn?
-|A label lattice is orthogonal to enforcement strength: a level-3
-system can enforce a label a level-9 system ignores.
+|A label lattice is orthogonal to enforcement strength: a basic system
+can enforce a label a session-typed system ignores.
 
 |https://github.com/hyperpolymath/residual-evidence-types[Residual-evidence types]
 |Which worlds satisfy both an observation and its evidence
 constraints — what is present, and what is identified?
-|Dependent types (6) state candidate worlds; presence/identification
+|Dependent types state candidate worlds; presence/identification
 are questions over all admissible worlds, not a rung.
 |===
 
@@ -172,13 +189,13 @@ naming note in TYPE-CONNECTIONS.adoc.
 We do not know which approach will work. We try five, share results, and
 document failures.
 
-All routes share a common test suite (10 challenge programs, one per
-level) and interface type specification.
+All routes share a common test suite (ten challenge programs, one per
+legacy alias) and interface type specification.
 
 [cols="1,2,3,2",options="header"]
 |===
 | Route | Strategy | Key
-question | Levels native
+question | Families native (legacy aliases)
 
 |α (Alpha): Extend Idris 2
 |Start from the strongest existing foundation; push upward via elaborator reflection and plugins
@@ -285,7 +302,7 @@ add | Maturity
 
 |Observational equality
 |Alternative foundation for equality (not cubical)
-|May replace Level 10 rather than extend it
+|May replace the cubical family rather than extend the list
 
 |Sized types
 |Termination guaranteed by structural size
@@ -303,7 +320,7 @@ add | Maturity
 |===
 | Concept | Status | Home
 
-|The 10 levels of type safety
+|The ten enforcement families
 |Standard (assembled from existing literature)
 |The framing is ours
 
