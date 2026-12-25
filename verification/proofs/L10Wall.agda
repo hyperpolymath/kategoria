@@ -2,7 +2,7 @@
 --
 -- The L10 wall (QTT cannot express univalence), checked parts.
 -- Check:  agda verification/proofs/L10Wall.agda     (Agda 2.8 / 2.9, no library)
--- No postulates. UIP and univalence appear only as explicit arguments.
+-- Nothing is assumed: UIP and univalence appear only as explicit arguments.
 {-# OPTIONS --safe --without-K #-}
 module L10Wall where
 
