@@ -452,3 +452,20 @@ no-erased-transport t wg q0 h =
   true≢false (trans (sym (h idIso true))
              (trans (fund t wg ((tt , G-zero q0) , G-weak (snd (use t)) refl))
                     (h notIso true)))
+
+------------------------------------------------------------------------
+-- Well-gradedness is a real restriction.
+
+-- λ x. x cannot be given usage 0.
+id-not-erasable : ∀ {A} → WG (lam {∅} {A} {A} {𝟘} (var z)) → ⊥
+id-not-erasable (_ , ())
+
+-- λ p. λ x. transp p x cannot bind the proof p at usage 0.
+erased-transp-not-WG :
+  WG (lam {∅} {Id bool bool} {Dat bool ⇒[ 𝟙 ] Dat bool} {𝟘} (lam (transp (var (s z)) (var z)))) → ⊥
+erased-transp-not-WG (_ , ())
+
+-- At usage 1 it is well graded.
+linear-transp-WG :
+  WG (lam {∅} {Id bool bool} {Dat bool ⇒[ 𝟙 ] Dat bool} {𝟙} (lam (transp (var (s z)) (var z))))
+linear-transp-WG = ((tt , tt) , ≼-refl) , ≼-refl
