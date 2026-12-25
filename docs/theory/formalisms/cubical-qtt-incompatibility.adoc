@@ -64,8 +64,77 @@ The key operations are:
 | Kan composition fills n-dimensional cubes. The composition operations create new proof terms that don't correspond to any source-level variable usage pattern in QTT.
 
 | Equality
-| QTT uses propositional equality (`=` as a type). Cubical uses path equality (`≡` as `I → A`). These are different judgement forms with different computation rules.
+| QTT as implemented in Idris 2 has an equality type with unique proofs. Univalence gives `Bool = Bool` two different proofs. These contradict each other: this row is machine-checked (see below). The other rows are informal.
 |===
+
+== What Is Checked, and What Is Only Argued
+
+The table above is an argument in prose. Three statements are now
+machine-checked, in `verification/proofs/L10Wall.agda` (Agda,
+`--safe --without-K`, no library) and
+`routes/alpha-extend/Level10_Wall.idr` (Idris 2, total).
+
+Checked::
+. *The wall itself.* Given (a) any two proofs of `Bool = Bool` are equal,
+  (b) a map `ua` from self-isomorphisms of `Bool` to proofs of
+  `Bool = Bool`, and (c) transport along `ua e` computes as the forward
+  map of `e`, there is a term of the empty type (`wall`). In Idris 2,
+  (a) is provable by matching on `Refl`, so `wall` there needs only (b)
+  and (c). This is the real obstruction, and it is about *equality with
+  unique proofs*, not about multiplicities.
+. *What survives, for this closed universe only.* For the codes `bool`,
+  `unit` and products, isomorphism is kept as its own relation `≈`.
+  `ua≈` and `ua≈-β` hold *by definition* (`≈` is defined to be
+  isomorphism), so they are a restatement, not a deep result. The
+  content is elsewhere: proofs of `bool ≈ bool` are not unique
+  (`≈-not-unique`), so `≈` cannot be the built-in equality.
+. *Usage counts.* In a small model where a one-variable map is a term
+  and `uses` counts the variable, composition multiplies counts
+  (`uses-sub`). So transport along an equivalence uses its argument
+  once if the forward map does (`transport-linear`); a duplicating map
+  uses it twice and an erasing map zero times.
+
+Only argued (not checked here)::
+* That the interval cannot be given a multiplicity, and that Kan
+  composition has no usage reading. These rows are informal; no model
+  of them is built.
+* That *no* extension of QTT can host univalence. The checked result is
+  narrower: univalence cannot hold for an equality type that has unique
+  proofs. A QTT with a different equality is not ruled out. Whether
+  multiplicities are an obstacle in general is open: see the model below.
+* That routes β to ε are possible. Nothing here bears on them.
+
+=== One model with both (closed universe only)
+
+`verification/proofs/L10Model.agda` (same flags, no function
+extensionality) builds, for the same closed universe of codes:
+
+. identity, inverse and composition of `≈`, with their laws holding
+  pointwise (`id-left`, `id-right`, `inv-left`, `inv-right`, `assoc`);
+. families that act functorially on `≈` (`Fam`: an action on
+  isomorphisms preserving identity and composition), transport in any
+  such family (`tr`), and an elimination rule `J≈` with its computation
+  rule at the identity (`J≈-β`). The motive of `J≈` depends on the end
+  code only, not on the `≈`-proof. The code itself, a constant and
+  products are shown to be such families (`⟦_⟧`);
+. usage: if the forward map is a term that uses its argument exactly
+  once, transport in any family built from hole, constant and product
+  leaves every usage count unchanged (`tr-preserves-uses`,
+  `tr-linear`); a duplicating forward map does not (`dup-breaks`).
+
+This is *not* a model of full QTT. Missing: contexts with a
+multiplicity per variable and the 0 / 1 / ω semiring (the term model
+has one variable and plain counts); binders and dependent function or
+pair types with usage; a single typing judgement giving a term both a
+code and a usage count (the two sides meet only through the family
+shapes); a `J` whose motive depends on the `≈`-proof; codes for
+functions, for `≈` itself, or for a universe. The checked claim is
+therefore only: in this closed universe, isomorphism-as-identity with
+functorial transport and exact usage counting are compatible.
+
+So "Route α: L10 impossible" below should be read as: impossible *for
+Idris 2's built-in equality*. Equivalence-as-a-relation (the second
+checked item) was built in Agda only; it is not tested in Idris 2.
 
 == Research Towards Unification
 
@@ -95,7 +164,7 @@ This is an open problem as of March 2026.
 
 == Implications for Kategoria
 
-- **Route α** (extend Idris 2): ✗ L10 impossible — QTT core
+- **Route α** (extend Idris 2): ✗ univalence for the built-in equality is contradictory (checked, see above); the checked cause is unique identity proofs, and no multiplicity is involved in that proof
 - **Route β** (dyadic split): Possible — run cubical as second core
 - **Route γ** (aspect injection): Possible — cubical as aspect
 - **Route δ** (aggregate bridge): Possible — bridge to Agda --cubical

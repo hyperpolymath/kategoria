@@ -75,3 +75,27 @@ are now genuinely verified:
   indexed type + proven `dualInvolutive`); there is no runtime I/O.
 * No claim is made that the route ladder is *complete* w.r.t. any external
   type-system taxonomy — each module demonstrates one feature.
+
+== L10 wall (2026-12-25)
+
+* `verification/proofs/L10Wall.agda` — Agda 2.8.0 and 2.9.0,
+  `--safe --without-K`, no library: checks. Proves `wall` (unique proofs
+  of `Bool = Bool` plus univalence at `Bool`, both as arguments, give the
+  empty type), a built positive fragment (`ua≈`, `ua≈-β`, `≈-not-unique`)
+  and a usage-count model (`uses-sub`, `transport-linear`).
+* `routes/alpha-extend/Level10_Wall.idr` — Idris 2 0.8.0 `--check`:
+  passes. `wall` takes univalence at `Bool` as an argument and returns
+  `Void`.
+* Controls run and rejected (not committed): `wall` without the
+  unique-proofs step; a duplicating map claimed to use its argument
+  once; the Idris `wall` without the computation rule.
+* Not checked: the interval and Kan rows of
+  `docs/theory/formalisms/cubical-qtt-incompatibility.adoc`, and any
+  claim about calculi other than one with unique identity proofs.
+* `verification/proofs/L10Model.agda` — Agda 2.8.0 and 2.9.0,
+  `--safe --without-K`: checks. For the closed universe of codes only:
+  pointwise laws of `≈`, functorial families with `tr`, `J≈`, `J≈-β`,
+  and `tr-preserves-uses` / `tr-linear`. Controls rejected: `J≈` along
+  `not` claimed to return the base value; `tr-linear` applied to a
+  duplicating map. Not a model of full QTT (see the note for the list).
+* `ua≈` / `ua≈-β` in `L10Wall.agda` hold by definition of `≈`.
