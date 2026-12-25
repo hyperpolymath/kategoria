@@ -99,3 +99,15 @@ are now genuinely verified:
   `not` claimed to return the base value; `tr-linear` applied to a
   duplicating map. Not a model of full QTT (see the note for the list).
 * `ua≈` / `ua≈-β` in `L10Wall.agda` hold by definition of `≈`.
+* `verification/proofs/L10Graded.agda`, `L10GradedCount.agda`,
+  `L10GradedSubst.agda` — Agda 2.8.0 and 2.9.0, `--safe --without-K`:
+  check. A simply typed graded calculus (usages 0 / 1 / ω) with
+  `Id` on a closed universe of codes read as isomorphism. Proved:
+  `fund`, `grade0-irrelevant`, `id-not-unique`, `no-erased-transport`,
+  `occ-sound`, `used-once`, `subst-use`, `subst-WG`, `subst1-use`.
+  `transp-ua-unfolds` and `Id-unfolds` hold by unfolding the model.
+  Controls rejected (not committed): `grade0-irrelevant` at a usage-1
+  variable; `used-once` at a variable used twice; a wrong usage for a
+  substituted term; all identity proofs equal by `refl`.
+  Not proved: dependent types, `J`, completeness of `ua`, any
+  operational semantics, substitution commuting with the model.

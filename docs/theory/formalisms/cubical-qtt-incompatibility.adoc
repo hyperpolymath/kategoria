@@ -132,6 +132,69 @@ functions, for `≈` itself, or for a universe. The checked claim is
 therefore only: in this closed universe, isomorphism-as-identity with
 functorial transport and exact usage counting are compatible.
 
+=== A graded calculus with identity-as-isomorphism (closed universe only)
+
+Three further files turn the list above into one small calculus. It is
+simply typed (no dependent types).
+
+`verification/proofs/L10Graded.agda`::
+Usages 0 / 1 / ω; variables, functions annotated with a usage, pairs,
+booleans, unit; the closed universe of codes; a type `Id c d` of codes
+with a rule `ua` for a syntactic class of isomorphisms and a rule
+`transp`. Terms are well scoped and well typed by construction; the
+usage of a term is computed (`use`) and `WG` says every binder's
+declared usage bounds the actual one. The model reads `Id c d` as
+isomorphism. Checked:
+* `fund`: environments that agree wherever the usage is not 0 give
+  related results; `grade0-irrelevant`: a variable of usage 0 cannot
+  affect a result of data type.
+* `transp-ua-unfolds`: transport along `ua i` is the forward map of
+  `i`. This holds by unfolding the model; it is not a deep result.
+* `id-not-unique`: closed proofs of `Id bool bool` are not all equal,
+  and a closed program tells two of them apart.
+* `no-erased-transport`: no well-graded term that uses the identity
+  proof at usage 0 computes transport. Under this reading an identity
+  proof is data and cannot be erased. This is the precise thing usage
+  counts add to the problem.
+
+`verification/proofs/L10GradedCount.agda`::
+`used-once`: if the usage of a variable is 1, it occurs exactly once
+along every path through the conditionals, where an occurrence under a
+usage-0 argument is not counted and one under a usage-ω argument counts
+twice. This is a count on syntax. Nothing is proved about run time.
+
+`verification/proofs/L10GradedSubst.agda`::
+Renaming and substitution, with `subst-use` (the usage of `t[σ]` is
+bounded by the usage of `t` times the matrix of usages of `σ`),
+`subst-WG` (well-gradedness is preserved) and `subst1-use`.
+
+None of the ingredients is new. Graded and quantitative type theories
+and their erasure soundness are due to McBride (2016) and Atkey (2018),
+and are mechanised in Agda with dependent types by Abel, Danielsson and
+Eriksson (2023). Identity of small types as isomorphism goes back to
+the groupoid model of Hofmann and Streicher (1998). Isomorphisms of
+finite types as a syntax are the Π languages of James and Sabry (2012).
+Linear type formers together with univalence are studied by Schreiber
+(2014), Lundfall (2018) and Riley (2022). What is here is a small
+checked instance in which the two sit in one calculus.
+
+What still separates this from Idris 2:
+
+* *No dependent types.* Types cannot mention terms. `Id` relates closed
+  codes only; there is no identity type on terms and no `J`.
+* *A second equality.* `Id` is not Idris 2's built-in `=`, which has
+  unique proofs (the checked wall above). `rewrite` and matching on
+  `Refl` would not apply to it.
+* *Closed, finite universe.* No user data types, no code for functions,
+  for `Id` or for a universe; Idris 2's `Type` is open.
+* *`ua` is partial.* It accepts a fixed syntactic class of isomorphisms.
+  That every isomorphism of codes is in the class is not proved.
+* *No dynamics.* No reduction relation, no subject reduction, no
+  extraction that drops usage-0 terms. That substitution commutes with
+  the interpretation is not proved.
+* *Usage 1 is a count on syntax*, as stated above.
+* *No recursion, pattern matching or totality checking.*
+
 So "Route α: L10 impossible" below should be read as: impossible *for
 Idris 2's built-in equality*. Equivalence-as-a-relation (the second
 checked item) was built in Agda only; it is not tested in Idris 2.
@@ -178,3 +241,10 @@ This is an open problem as of March 2026.
 - Nuyts & Devriese (2023) "Degrees of Relatedness"
 - Gratzer et al. (2024) "Multimodal Dependent Type Theory"
 - Licata, Shulman (2016) "Adjoint Logic with a 2-Category of Modes"
+- McBride (2016) "I Got Plenty o' Nuttin'"
+- Abel, Danielsson, Eriksson (2023) "A Graded Modal Dependent Type Theory with a Universe and Erasure, Formalized"
+- Hofmann, Streicher (1998) "The Groupoid Interpretation of Type Theory"
+- James, Sabry (2012) "Information Effects"
+- Schreiber (2014) "Quantization via Linear Homotopy Types"
+- Lundfall (2018) "A Diagram Model of Linear Dependent Type Theory"
+- Riley (2022) "A Bunched Homotopy Type Theory for Synthetic Stable Homotopy Theory"
