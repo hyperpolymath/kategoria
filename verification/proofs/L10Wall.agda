@@ -76,7 +76,8 @@ wall uip ua ua-β =
                     (ua-β notIso true))
 
 ------------------------------------------------------------------------
--- Part 2.  What survives: equivalence kept as its own relation on a
+-- Part 2.  What survives (this closed universe only; ua≈ is true by
+-- definition of ≈, the content is ≈-not-unique): equivalence kept as its own relation on a
 -- closed set of codes, with transport along it.  Built, not assumed.
 
 data Code : Set where

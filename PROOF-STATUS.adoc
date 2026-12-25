@@ -92,3 +92,10 @@ are now genuinely verified:
 * Not checked: the interval and Kan rows of
   `docs/theory/formalisms/cubical-qtt-incompatibility.adoc`, and any
   claim about calculi other than one with unique identity proofs.
+* `verification/proofs/L10Model.agda` — Agda 2.8.0 and 2.9.0,
+  `--safe --without-K`: checks. For the closed universe of codes only:
+  pointwise laws of `≈`, functorial families with `tr`, `J≈`, `J≈-β`,
+  and `tr-preserves-uses` / `tr-linear`. Controls rejected: `J≈` along
+  `not` claimed to return the base value; `tr-linear` applied to a
+  duplicating map. Not a model of full QTT (see the note for the list).
+* `ua≈` / `ua≈-β` in `L10Wall.agda` hold by definition of `≈`.
