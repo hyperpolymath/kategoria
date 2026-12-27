@@ -18,7 +18,10 @@ claim map has been merged into it and removed.
 
 == Topological mode (post-#88)
 
-The 10 levels are an enforcement-coverage coordinate, not a ranking of
+Presentation is de-numbered (grouped by characteristic, alphabetical
+within group); L1–L10 below are legacy aliases for receipts and file
+names only, not ranks. The ten families are an enforcement-coverage
+coordinate, not a ranking of
 type families. Echo, Epistemic, Fatigue (proposed), Occupancy, Secret and
 Residual-Evidence types are regions on a flatter type-family map
 (link:https://github.com/hyperpolymath/nextgen-typing/blob/main/docs/TYPE-CONNECTIONS.adoc[TYPE-CONNECTIONS.adoc]);
